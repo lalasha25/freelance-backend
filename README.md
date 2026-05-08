@@ -35,14 +35,6 @@ Chat:
 
 Tech Stack = Node.js, Express.js, Prisma ORM, MySQL, Swagger, JWT Authentication
 
-Setup Environment Variables : 
-pake .env
-DATABASE_URL="mysql://root:@localhost:3306/freelanz_db"
-
-JWT_SECRET="freelanzsecret"
-
-PORT=5000
-
 Migrasi Database: 
 npx prisma migrate dev
 
