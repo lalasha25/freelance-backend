@@ -75,5 +75,3 @@ PUT /api/request/:id
 Chat
 POST /api/chat
 GET /api/chat/:requestId
-
-By elisha
