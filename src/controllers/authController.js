@@ -104,3 +104,42 @@ exports.getProfile = async (req, res) => {
     });
   }
 };
+
+exports.updateProfile = async (req, res) => {
+  try {
+
+    const {
+      username,
+      bio,
+      skills,
+      experience,
+      services,
+    } = req.body;
+
+    const user = await prisma.user.update({
+      where: {
+        id: req.user.id,
+      },
+
+      data: {
+        username,
+        bio,
+        skills,
+        experience,
+        services,
+      },
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Profile updated successfully",
+      data: user,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};

@@ -1,5 +1,7 @@
 const prisma = require("../prisma");
 
+
+// CREATE PORTFOLIO
 exports.createPortfolio = async (req, res) => {
   try {
 
@@ -36,6 +38,8 @@ exports.createPortfolio = async (req, res) => {
   }
 };
 
+
+// GET ALL PORTFOLIO
 exports.getAllPortfolio = async (req, res) => {
   try {
 
@@ -54,15 +58,22 @@ exports.getAllPortfolio = async (req, res) => {
       },
     });
 
-    res.json(portfolios);
+    res.status(200).json({
+      success: true,
+      message: "Portfolio fetched successfully",
+      data: portfolios,
+    });
 
   } catch (error) {
     res.status(500).json({
-      error: error.message,
+      success: false,
+      message: error.message,
     });
   }
 };
 
+
+// GET PORTFOLIO DETAIL
 exports.getPortfolioById = async (req, res) => {
   try {
 
@@ -92,35 +103,37 @@ exports.getPortfolioById = async (req, res) => {
   }
 };
 
-exports.updateProfile = async (req, res) => {
+
+// UPDATE PORTFOLIO
+exports.updatePortfolio = async (req, res) => {
   try {
 
     const {
-      username,
-      bio,
-      skills,
-      experience,
-      services,
+      title,
+      description,
+      category,
+      imageUrl,
+      videoUrl,
     } = req.body;
 
-    const user = await prisma.user.update({
+    const portfolio = await prisma.portfolio.update({
       where: {
-        id: req.user.id,
+        id: Number(req.params.id),
       },
 
       data: {
-        username,
-        bio,
-        skills,
-        experience,
-        services,
+        title,
+        description,
+        category,
+        imageUrl,
+        videoUrl,
       },
     });
 
     res.status(200).json({
       success: true,
-      message: "Profile updated successfully",
-      data: user,
+      message: "Portfolio updated successfully",
+      data: portfolio,
     });
 
   } catch (error) {
@@ -131,6 +144,8 @@ exports.updateProfile = async (req, res) => {
   }
 };
 
+
+// DELETE PORTFOLIO
 exports.deletePortfolio = async (req, res) => {
   try {
 
