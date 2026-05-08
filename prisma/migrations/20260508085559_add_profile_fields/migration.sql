@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `user` ADD COLUMN `bio` VARCHAR(191) NULL,
+    ADD COLUMN `experience` VARCHAR(191) NULL,
+    ADD COLUMN `services` VARCHAR(191) NULL,
+    ADD COLUMN `skills` VARCHAR(191) NULL;
