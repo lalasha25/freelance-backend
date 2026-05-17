@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Freelancer - Step 2 - FreeLanZ</title>
+    <!-- Import Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+            background-color: #00016D;
+            /* Grid Background */
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .register-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Panel Kiri */
+        .left-panel {
+            flex: 1;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+            height: 100%;
+            justify-content: center;
+        }
+
+        .left-panel .hi-text {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .left-panel h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .left-panel .description {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 600;
+            max-width: 420px;
+            line-height: 1.3;
+            opacity: 0.9;
+        }
+
+        .illustration {
+            margin-top: 60px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Panel Kanan (Floating Form Card) */
+        .right-panel-wrapper {
+            flex: 0.9;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 20px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            height: calc(100% - 60px);
+            border-radius: 30px;
+            padding: 45px 60px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        /* Navigasi Atas */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .back-link {
+            color: #888;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .step-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 11px;
+        }
+
+        .step-active { background-color: #ccff00; color: #000; }
+        .step-inactive { background-color: #f0f0f0; color: #bbb; }
+
+        .step-line {
+            width: 20px;
+            height: 2px;
+            background-color: #eee;
+        }
+
+        /* Form Content */
+        .form-header { margin-bottom: 25px; }
+        .form-header h2 { font-size: 26px; font-weight: 800; color: #000; letter-spacing: -0.5px; }
+        .form-header p { 
+            font-size: 10px; 
+            font-weight: 700; 
+            color: #999; 
+            letter-spacing: 1px; 
+            text-transform: uppercase;
+        }
+
+        .form-group { margin-bottom: 18px; }
+
+        .form-group.form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group.form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #000;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            background-color: #f8f9fa;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 13px;
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #0047ff;
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(0, 71, 255, 0.1);
+        }
+
+        /* Password Container */
+        .password-container {
+            position: relative;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #ccff00;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #000;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(204, 255, 0, 0.2);
+        }
+
+        .btn-submit:hover {
+            background-color: #b8e600;
+            box-shadow: 0 8px 20px rgba(204, 255, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(204, 255, 0, 0.2);
+        }
+
+        /* Scrollbar Styling */
+        .form-card::-webkit-scrollbar { width: 6px; }
+        .form-card::-webkit-scrollbar-thumb { background: #eee; border-radius: 10px; }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            body { overflow-y: auto; }
+            .register-container { flex-direction: column; height: auto; padding: 0; }
+            .left-panel { padding: 40px; height: auto; }
+            .right-panel-wrapper { padding: 20px; width: 100%; }
+            .form-card { height: auto; border-radius: 20px; padding: 30px; }
+            .illustration { display: none; }
+        }
+
+        /* Loading Modal */
+        .loading-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-modal.active {
+            display: flex;
+        }
+
+        .loading-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 60px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Spinner Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0, 71, 255, 0.2);
+            border-top: 4px solid #0047ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            letter-spacing: 2px;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 60px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 400px;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #ccff00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #000;
+            margin: 10px 0;
+        }
+
+        .success-message {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .success-button {
+            width: 100%;
+            background-color: #ccff00;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #000;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .success-button:hover {
+            background-color: #b8e600;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <!-- Panel Kiri -->
+        <div class="left-panel">
+            <div class="hi-text">Hi,</div>
+            <h1>WELCOME<br>LANZER!</h1>
+            <p class="description">Sign up now and start finding your best gigs with FreeLanZ!</p>
+            
+            <div class="illustration">
+                <!-- SVG Ilustrasi 1 Orang bekerja dengan laptop/komputer - Lebih Besar & Jelas -->
+                <svg viewBox="0 0 250 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Kepala & Leher -->
+                    <circle cx="80" cy="40" r="18" stroke="white" stroke-width="4"/>
+                    
+                    <!-- Badan & Bahu -->
+                    <path d="M40 110 C40 80 120 80 120 110" stroke="white" stroke-width="4" fill="none"/>
+                    
+                    <!-- Meja Kerja -->
+                    <line x1="20" y1="130" x2="220" y2="130" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    
+                    <!-- Laptop (Posisi Samping/Perspektif) -->
+                    <g transform="translate(130, 85)">
+                        <!-- Layar Laptop -->
+                        <path d="M0 45 L50 45 L70 0" stroke="white" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+                        <!-- Keyboard/Base Laptop -->
+                        <path d="M50 45 L85 45" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    
+                    <!-- Lengan yang sedang mengetik (Simbolis) -->
+                    <path d="M100 100 L140 115" stroke="white" stroke-width="3" stroke-dasharray="4 4" opacity="0.6"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Panel Kanan (Floating Card) -->
+        <div class="right-panel-wrapper">
+            <div class="form-card">
+                <div class="top-nav">
+                    <a href="regisFreelance.html" class="back-link">← Back</a>
+                    <div class="step-container">
+                        <div class="step-dot step-active">1</div>
+                        <div class="step-line"></div>
+                        <div class="step-dot step-active">2</div>
+                    </div>
+                </div>
+
+                <div class="form-header">
+                    <h2>PROFILE DETAILS</h2>
+                    <p>COMPLETE YOUR ACCOUNT INFORMATION</p>
+                </div>
+
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">FULL NAME *</label>
+                        <input type="text" class="form-input" placeholder="Jacqueline Audrey" required>
+                    </div>
+
+                    <div class="form-group form-row">
+                        <div class="form-group">
+                            <label class="form-label">EMAIL *</label>
+                            <input type="email" class="form-input" placeholder="jacqueline@binus.ac.id" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">PHONE NUMBER *</label>
+                            <input type="text" class="form-input" placeholder="0822 1234 5678" required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group form-row">
+                        <div class="form-group">
+                            <label class="form-label">PASSWORD *</label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" placeholder="••••••••" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">CONFIRM PASSWORD *</label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">LOCATION *</label>
+                        <input type="text" class="form-input" placeholder="Jakarta, Indonesia" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Register →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="loading-modal" id="loadingModal">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">LOADING...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Registration Success!</h2>
+            <p class="success-message">Your account has been created successfully. Get ready to find amazing gigs!</p>
+            <button class="success-button" onclick="closeSuccessModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Handle Register Form Submission & Validation
+        document.querySelector('form').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Mencegah form submit otomatis sebelum divalidasi
+
+            // 1. Ambil semua elemen input di dalam form
+            const fullName = document.querySelector('input[placeholder="Jacqueline Audrey"]').value.trim();
+            const email = document.querySelector('input[type="email"]').value.trim();
+            const phone = document.querySelector('input[placeholder="0822 1234 5678"]').value.trim();
+            const password = document.querySelectorAll('input[type="password"]')[0].value;
+            const confirmPassword = document.querySelectorAll('input[type="password"]')[1].value;
+            const location = document.querySelector('input[placeholder="Jakarta, Indonesia"]').value.trim();
+
+            // ================= LOGIKA VALIDASI =================
+
+            // Validasi Full Name (Hanya huruf dan spasi, min 3 karakter)
+            const nameRegex = /^[a-zA-Z\s]{3,}$/;
+            if (!nameRegex.test(fullName)) {
+                alert("Nama Lengkap harus minimal 3 karakter dan hanya mengandung huruf!");
+                return;
+            }
+
+            // Validasi Email (Regex standar email global)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Format Email tidak valid!");
+                return;
+            }
+
+            // Validasi Phone Number (Format Indonesia: diawali 08/62/+62, panjang 10-14 digit angka)
+            const phoneRegex = /^(?:\+62|62|0)8[1-9][0-9]{7,11}$/;
+            const cleanPhone = phone.replace(/\s+/g, ''); 
+            if (!phoneRegex.test(cleanPhone)) {
+                alert("Nomor Telepon tidak valid! Gunakan format nomor Indonesia (e.g., 0812xxxxxxxx).");
+                return;
+            }
+
+
+            // Validasi Password (Minimal 8 karakter)
+            if (password.length < 8) {
+                alert("Password minimal harus berukuran 8 karakter!");
+                return;
+            }
+
+            // Validasi Konfirmasi Password (Harus cocok)
+            if (password !== confirmPassword) {
+                alert("Password dan Confirm Password tidak cocok!");
+                return;
+            }
+
+            // Validasi Location (Tidak boleh kosong)
+            if (location === "") {
+                alert("Kolom Lokasi tidak boleh kosong!");
+                return;
+            }
+
+            // ================= PROSES JIKA LOLOS VALIDASI =================
+            
+            // Show loading modal
+            const loadingModal = document.getElementById('loadingModal');
+            loadingModal.classList.add('active');
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: fullName,
+                        email: email,
+                        password: password,
+                        role: 'Freelancer'
+                    })
+                });
+
+                const data = await response.json();
+
+                // Hide loading modal
+                loadingModal.classList.remove('active');
+
+                if (response.status === 201) {
+                    // Show success modal
+                    const successModal = document.getElementById('successModal');
+                    successModal.classList.add('active');
+                } else {
+                    alert("Registration failed: " + (data.message || data.error));
+                }
+            } catch (error) {
+                console.error("Registration error:", error);
+                loadingModal.classList.remove('active');
+                alert("Connection to server failed.");
+            }
+        });
+
+        // Close success modal & redirect
+        function closeSuccessModal() {
+            const successModal = document.getElementById('successModal');
+            successModal.classList.remove('active');
+            
+            // Redirect ke halaman login
+            window.location.href = '../../login.html';
+        }
+    </script>
+
+</body>
+</html>

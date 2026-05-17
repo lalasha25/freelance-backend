@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ Dashboard - Kim Veny</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --bg-dark: #000060; /* Biru tua pekat */
+            --sidebar-bg: #FFFFFF;
+            --accent-lime: #CCFF00; /* Hijau stabilo */
+            --text-dark: #000033;
+            --card-bg: #FFFFFF;
+            --grey-text: #666666;
+            --item-dark-bg: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--text-dark);
+            padding: 2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            background: #F8F8F8;
+            margin-bottom: 2rem;
+            outline: none;
+        }
+
+        nav {
+            flex-grow: 1;
+        }
+
+        nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--grey-text);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: 0.3s;
+            margin-bottom: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: #F0F4FF;
+            color: #2F54EB;
+        }
+
+        nav a i {
+            width: 20px; /* Menjaga agar semua ikon sejajar lurus ke bawah */
+            margin-right: 15px; /* Memberi jarak ke teks */
+            font-size: 1.1rem;
+        }
+
+        /* Menghapus padding default sidebar di bagian bawah agar warna footer penuh */
+        .sidebar {
+            padding-bottom: 0; 
+        }
+
+        .sidebar-footer {
+            background-color: #F0F0F0; /* Warna abu-abu muda sesuai gambar */
+            margin: 0 -1.2rem; /* Menarik keluar agar warna mentok ke pinggir sidebar */
+            padding: 1rem 1.2rem;
+            margin-top: auto;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: transparent; /* Karena sudah ada warna di sidebar-footer */
+        }
+
+        /* Menghapus selector ::after yang lama agar tidak tumpang tindih */
+        .user-profile::after {
+            display: none; 
+        }
+
+        .logout-icon {
+            margin-left: auto;
+            color: var(--grey-text);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .logout-icon:hover {
+            color: #FF4D4F; /* Warna merah saat hover */
+        }
+
+        .user-profile img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-info .name { font-weight: 700; font-size: 0.9rem; }
+        .user-info .role { font-size: 0.75rem; color: var(--grey-text); }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 3.5rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 { font-size: 1.2rem; color: var(--accent-lime); text-transform: uppercase; }
+        .breadcrumb { font-size: 0.8rem; opacity: 0.8; }
+
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .welcome-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+        }
+
+        .main-content h2 { font-size: 2.2rem; margin-bottom: 5px; }
+        .main-content p { opacity: 0.8; font-weight: 300; }
+
+        .btn-upload {
+            background: var(--accent-lime);
+            color: black;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-upload:hover { transform: scale(1.05); }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card p { font-size: 0.85rem; font-weight: 600; color: var(--grey-text); }
+        .card h3 { font-size: 2rem; font-weight: 800; margin-top: 8px; }
+
+        /* Layout Grid Bawah */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 2rem;
+        }
+
+        .section-container {
+            background: white;
+            color: var(--text-dark);
+            padding: 2rem;
+            border-radius: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-lihat-semua {
+            background: var(--accent-lime);
+            color: black;
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 10px;
+        }
+
+        .request-item {
+            background: var(--item-dark-bg);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            border-radius: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .request-item:hover { background: #333; }
+
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            background: #0000AA;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 15px;
+        }
+
+        .icon-circle.blue { background: #0000FF; }
+
+        .item-detail h4 { font-size: 1rem; color: var(--accent-lime); margin-bottom: 4px; }
+        .item-detail p { font-size: 0.75rem; opacity: 0.7; letter-spacing: 0.5px; }
+
+        .video-preview {
+            width: 100%;
+            height: 250px;
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .video-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .bottom-grid { grid-template-columns: 1fr; }
+            .sidebar { width: 80px; padding: 2rem 0.5rem; }
+            .sidebar .logo, .sidebar .search-box, .user-info { display: none; }
+            .main-content { padding: 2rem; }
+        }
+
+        nav ul {
+            list-style: none; /* Menghilangkan tanda titik */
+            padding: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">FreeLanZ</div>
+            <div class="search-box">
+                <input type="text" placeholder="Search..">
+            </div>
+
+            <nav id="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="active">
+                            <i class="fas fa-th-large"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../UserFeed/UserFeed.html">
+                            <i class="fas fa-user"></i> User Feed
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Messages/Messages.html">
+                            <i class="fas fa-comment-dots"></i> Messages
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../Order/Order.html">
+                            <i class="fas fa-shopping-cart"></i> Order
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../SettingUser/SettingUser.html">
+                            <i class="fas fa-user-cog"></i> Setting User
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=kim" alt="Kim Veny">
+                    <div class="user-info">
+                        <p class="name">Kim Veny</p>
+                        <p class="role">UI/UX Designer</p>
+                    </div>
+                    <i class="fas fa-sign-out-alt logout-icon" onclick="window.location.href='../../ChooseRole.html'"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Summary Dashboard</h1>
+                <span class="breadcrumb">Freelancer</span>
+            </header>
+            <div class="divider"></div>
+
+            <section class="welcome-section">
+                <main class="main-content">
+                    <h2>Hai, Kim Veny</h2>
+                    <p>Berikut adalah perkembangan proyek Anda hari ini.</p>
+                </main>
+                <a href="../UserFeed/UserFeed.html" class="btn-upload">Upload Video</a>
+            </section>
+
+            <div class="summary-cards">
+                <div class="card">
+                    <p>Total Views FYP</p>
+                    <h3>124.5K</h3>
+                </div>
+                <div class="card">
+                    <p>Incoming Request</p>
+                    <h3>2</h3>
+                </div>
+                <div class="card">
+                    <p>Ongoing Project</p>
+                    <h3>12</h3>
+                </div>
+            </div>
+
+            <div class="bottom-grid">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h3>Incoming Request</h3>
+                        <a href="#" class="btn-lihat-semua">SEE ALL</a>
+                    </div>
+                    
+                    <div class="request-item">
+                        <div class="icon-circle">S</div>
+                        <div class="item-detail">
+                            <h4>Kampanye Iklan TikTok</h4>
+                            <p>SARAH JOHNSON • $150</p>
+                        </div>
+                    </div>
+
+                    <div class="request-item">
+                        <div class="icon-circle blue">T</div>
+                        <div class="item-detail">
+                            <h4>Video Explainer</h4>
+                            <p>TECHFLOW STARTUP • $450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-container">
+                    <h3>Best Performance</h3>
+                    <div class="video-preview">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600" alt="Tech Video">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+       window.addEventListener('DOMContentLoaded', () => {
+        // SINKRONISASI NAMA, ROLE, & SAPAAN UTAMA
+        const savedData = localStorage.getItem('userProfile');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+
+            // Update Nama di Sidebar & elemen lainnya
+            const nameElements = document.querySelectorAll('.profile-details h2, .user-info .name');
+            nameElements.forEach(el => el.textContent = data.name);
+
+            // Update Role/Title di Sidebar
+            const roleElements = document.querySelectorAll('.profile-details p.role, .user-info .role');
+            roleElements.forEach(el => el.textContent = data.title);
+
+            // MENYESUAIKAN SAPAAN STATIS: Memperbaiki selector ke section welcome
+            const welcomeHeading = document.querySelector('.welcome-section h2');
+            if (welcomeHeading) {
+                welcomeHeading.textContent = `Hai, ${data.name}`;
+            }
+        }
+
+        // SINKRONISASI ANGKA PROJECT DARI LOCALSTORAGE
+        const savedOrderStats = localStorage.getItem('orderStats');
+        const savedViews = localStorage.getItem('userViews'); // Ambil data views dari UserFeed
+        const cardNumbers = document.querySelectorAll('.summary-cards .card h3');
+
+        if (cardNumbers.length >= 3) {
+            // a. Sinkronisasi Total Views FYP dari UserFeed
+            if (savedViews) {
+                cardNumbers[0].textContent = savedViews;
+            } else {
+                cardNumbers[0].textContent = "12.5K"; // Nilai default jika UserFeed belum pernah dibuka
+            }
+
+            // b. Sinkronisasi Data Order (Sesuai kode lama kamu)
+            if (savedOrderStats) {
+                const orderStats = JSON.parse(savedOrderStats);
+                cardNumbers[1].textContent = orderStats.pendingCount;
+                cardNumbers[2].textContent = orderStats.completedCount;
+            } else {
+                cardNumbers[1].textContent = "4"; 
+                cardNumbers[2].textContent = "12";
+            }
+}
+    });
+
+    </script>
+    
+
+</body>
+</html>

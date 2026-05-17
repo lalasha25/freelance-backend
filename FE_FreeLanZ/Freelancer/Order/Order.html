@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ Order - Kim Veny</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #000060; 
+            --sidebar-bg: #FFFFFF;
+            --accent-lime: #CCFF00; 
+            --text-dark: #000033;
+            --card-bg: #FFFFFF;
+            --grey-text: #666666;
+            --primary-blue: #0055FF;
+            --status-pending: #D7FF00;
+            --success-green: #00AD21;
+            --error-red: #FF4D4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--text-dark);
+            padding: 2rem 1.2rem 0 1.2rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            background: #F8F8F8;
+            margin-bottom: 2rem;
+            outline: none;
+        }
+
+        nav { flex-grow: 1; }
+        nav ul { list-style: none; }
+        nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--grey-text);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: 0.3s;
+            margin-bottom: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: #F0F4FF;
+            color: #2F54EB;
+        }
+
+        nav a i { width: 20px; margin-right: 15px; font-size: 1.1rem; }
+
+        .sidebar-footer {
+            background-color: #F0F0F0;
+            margin: 0 -1.2rem;
+            padding: 1rem 1.2rem;
+            margin-top: auto;
+        }
+
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .user-info .name { font-weight: 700; font-size: 0.9rem; color: var(--text-dark); }
+        .user-info .role { font-size: 0.75rem; color: var(--grey-text); }
+        .logout-icon { margin-left: auto; color: var(--grey-text); cursor: pointer; }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .request-card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            border-radius: 40px;
+            padding: 3rem;
+            color: var(--text-dark);
+        }
+
+        .request-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .request-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-style: italic;
+        }
+
+        .badge-pending {
+            background: var(--status-pending);
+            color: black;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .divider-line {
+            height: 2px;
+            background: #000;
+            margin-bottom: 2rem;
+        }
+
+        /* Table */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .order-table th {
+            text-align: left;
+            color: var(--grey-text);
+            font-size: 1.1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .order-row.highlight { background-color: #F8F8F8; }
+        .order-table td { padding: 1.2rem 1rem; vertical-align: middle; border-radius: 15px; }
+
+        .project-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .project-name:hover { color: var(--primary-blue); }
+
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+        .avatar-placeholder { 
+            width: 32px; 
+            height: 32px; 
+            background: #E0E0E0; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: white; 
+        }
+        .username { font-weight: 700; font-size: 0.9rem; }
+
+        .btn-action {
+            width: 35px; height: 35px; border-radius: 50%; border: none; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; color: white; margin-left: 8px;
+        }
+        .btn-check { background-color: #A0FFB4; color: #00AD21; }
+        .btn-reject { background-color: #FF8A8A; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 450px;
+            border-radius: 30px;
+            overflow: hidden;
+            color: var(--text-dark);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+        .close-modal { cursor: pointer; font-size: 1.2rem; }
+
+        .modal-body { padding: 1.5rem 2rem; }
+        .modal-body .from-user { color: var(--grey-text); font-size: 0.8rem; font-weight: 600; margin-bottom: 15px; }
+        .project-title-large { font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; }
+        .label-text { font-size: 0.75rem; color: var(--grey-text); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        
+        .category-badge {
+            background: var(--accent-lime);
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+        }
+
+        .description-box {
+            background: #F5F5F5;
+            border: 1.5px solid #000;
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        .info-row { display: flex; gap: 15px; margin-bottom: 25px; }
+        .info-card { flex: 1; border: 1.5px solid #000; border-radius: 12px; padding: 12px; }
+        .info-card .value { font-weight: 800; font-size: 1.3rem; }
+        .info-card .value.price { color: #8A2BE2; }
+
+        .modal-footer { display: flex; gap: 15px; padding: 0 2rem 2rem 2rem; }
+        .btn-modal { flex: 1; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 0.9rem; border: none; }
+        .btn-decline { background: white; border: 2px solid var(--primary-blue); color: var(--primary-blue); }
+        .btn-accept { background: var(--primary-blue); color: white; }
+
+        /* Feedback Popups */
+        .feedback-popup {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            text-align: center;
+            z-index: 1100;
+            display: none;
+            width: 350px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translate(-50%, -60%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .feedback-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-icon.success { color: var(--success-green); }
+        .feedback-icon.decline { color: var(--error-red); }
+
+        .feedback-popup h4 { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; color: var(--text-dark); }
+        .feedback-popup p { color: var(--grey-text); font-size: 0.9rem; line-height: 1.5; margin-bottom: 2rem; }
+
+        .btn-done {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">FreeLanZ</div>
+            <div class="search-box"><input type="text" placeholder="Search.."></div>
+            <nav id="sidebar-nav">
+                <ul>
+                    <li><a href="../Dashboard/Dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="../UserFeed/UserFeed.html"><i class="fas fa-user"></i> User Feed</a></li>
+                    <li><a href="../Messages/Messages.html"><i class="fas fa-comment-dots"></i> Messages</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="../SettingUser/SettingUser.html"><i class="fas fa-user-cog"></i> Setting User</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=kim" alt="Kim Veny">
+                    <div class="user-info"><p class="name">Kim Veny</p><p class="role">UI/UX Designer</p></div>
+                    <i class="fas fa-sign-out-alt logout-icon" onclick="window.location.href='../../ChooseRole.html'"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="request-card">
+                <div class="request-header">
+                    <h2>Request List</h2>
+                    <span class="badge-pending" id="pending-count">0 Pending</span>
+                </div>
+                <div class="divider-line"></div>
+
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50%;">Project</th>
+                            <th style="width: 35%;">User</th>
+                            <th style="width: 15%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-list-body">
+                        <tr class="order-row highlight" id="row-1">
+                            <td><a href="javascript:void(0)" class="project-name" onclick="openModal('URBAN NIGHT PHOTOSHOT', 'PIXEL_AGENCY', 'PHOTOGRAPHY', 'Looking for a neon-style urban photoshoot in downtown. Must have experience with low-light portraits.', '$ 500.00', '9 May 2026', 'row-1')">URBAN NIGHT PHOTOSHOT</a></td>
+                            <td><div class="user-cell"><div class="avatar-placeholder"><i class="fas fa-camera"></i></div><span class="username">PIXEL_AGENCY</span></div></td>
+                            <td style="text-align: right;">
+                                <button class="btn-action btn-check" onclick="showFeedback('accept', 'URBAN NIGHT PHOTOSHOT', 'row-1')"><i class="fas fa-check"></i></button>
+                                <button class="btn-action btn-reject" onclick="showFeedback('decline', 'URBAN NIGHT PHOTOSHOT', 'row-1')"><i class="fas fa-times"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="order-row" id="row-2">
+                            <td><a href="javascript:void(0)" class="project-name" onclick="openModal('PRODUCT CATALOG B-ROLL', 'STARTUP_X', 'VIDEOGRAPHY', 'Need a 30-second cinematic B-roll for our new gadget launch.', '$ 750.00', '15 May 2026', 'row-2')">PRODUCT CATALOG B-ROLL</a></td>
+                            <td><div class="user-cell"><div class="avatar-placeholder"><i class="fas fa-video"></i></div><span class="username">STARTUP_X</span></div></td>
+                            <td style="text-align: right;">
+                                <button class="btn-action btn-check" onclick="showFeedback('accept', 'PRODUCT CATALOG B-ROLL', 'row-2')"><i class="fas fa-check"></i></button>
+                                <button class="btn-action btn-reject" onclick="showFeedback('decline', 'PRODUCT CATALOG B-ROLL', 'row-2')"><i class="fas fa-times"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="order-row highlight" id="row-3">
+                            <td><a href="javascript:void(0)" class="project-name" onclick="openModal('PORTRAIT EDITORIAL', 'SARAH_M', 'PHOTOGRAPHY', 'Outdoor portrait session for a local fashion brand magazine.', '$ 350.00', '20 May 2026', 'row-3')">PORTRAIT EDITORIAL</a></td>
+                            <td><div class="user-cell"><div class="avatar-placeholder"><i class="fas fa-user"></i></div><span class="username">SARAH_M</span></div></td>
+                            <td style="text-align: right;">
+                                <button class="btn-action btn-check" onclick="showFeedback('accept', 'PORTRAIT EDITORIAL', 'row-3')"><i class="fas fa-check"></i></button>
+                                <button class="btn-action btn-reject" onclick="showFeedback('decline', 'PORTRAIT EDITORIAL', 'row-3')"><i class="fas fa-times"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="order-row" id="row-4">
+                            <td><a href="javascript:void(0)" class="project-name" onclick="openModal('ALBUM COVER CONCEPT', 'VIBE_RECORDS', 'DIGITAL ART', 'Visual artwork for an upcoming Lo-fi hip hop album cover.', '$ 600.00', '2 Jun 2026', 'row-4')">ALBUM COVER CONCEPT</a></td>
+                            <td><div class="user-cell"><div class="avatar-placeholder"><i class="fas fa-paint-brush"></i></div><span class="username">VIBE_RECORDS</span></div></td>
+                            <td style="text-align: right;">
+                                <button class="btn-action btn-check" onclick="showFeedback('accept', 'ALBUM COVER CONCEPT', 'row-4')"><i class="fas fa-check"></i></button>
+                                <button class="btn-action btn-reject" onclick="showFeedback('decline', 'ALBUM COVER CONCEPT', 'row-4')"><i class="fas fa-times"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Detail Project -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>DETAIL PROJECT</h3>
+                <i class="fas fa-times close-modal" onclick="closeModal()"></i>
+            </div>
+            <div class="modal-body">
+                <p class="from-user" id="modal-user">Dari: -</p>
+                <div style="border-bottom: 1px solid #ddd; margin-bottom: 20px;"></div>
+                <span class="label-text">Project Title</span>
+                <h4 class="project-title-large" id="modal-title">TITLE</h4>
+                <span class="label-text">Category</span>
+                <div class="category-badge" id="modal-category">CATEGORY</div>
+                <span class="label-text">Project Description</span>
+                <div class="description-box" id="modal-desc">Description text...</div>
+                <div class="info-row">
+                    <div class="info-card"><span class="label-text">Budget</span><div class="value price" id="modal-budget">$ 0.00</div></div>
+                    <div class="info-card"><span class="label-text">Deadline</span><div class="value" id="modal-deadline">DD MMM YYYY</div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-decline" id="btn-modal-decline">DECLINE</button>
+                <button class="btn-modal btn-accept" id="btn-modal-accept">ACCEPT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pop-up Berhasil ACC -->
+    <div class="modal-overlay" id="successOverlay" style="background: rgba(0,0,0,0.8);">
+        <div class="feedback-popup" id="successPopup">
+            <div class="feedback-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h4 id="success-title">Proyek Diterima!</h4>
+            <p id="success-msg">Selamat! Anda telah menyetujui proyek ini. Segera hubungi klien melalui menu Messages.</p>
+            <button class="btn-done" onclick="closeFeedback()">Selesai</button>
+        </div>
+    </div>
+
+    <!-- Pop-up Decline -->
+    <div class="modal-overlay" id="declineOverlay" style="background: rgba(0,0,0,0.8);">
+        <div class="feedback-popup" id="declinePopup">
+            <div class="feedback-icon decline">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            <h4>Proyek Ditolak</h4>
+            <p id="decline-msg">Permintaan proyek telah dihapus dari daftar tunggu Anda.</p>
+            <button class="btn-done" onclick="closeFeedback()">Selesai</button>
+        </div>
+    </div>
+
+    <script>
+        let currentRowId = null;
+    let currentActionType = null; // Melacak apakah aksi terakhir 'accept' atau 'decline'
+
+    // Fungsi menghitung pending list berdasarkan baris tabel yang tersisa
+    function updatePendingCount() {
+        const rowCount = document.querySelectorAll('#order-list-body tr').length;
+        document.getElementById('pending-count').innerText = rowCount + ' Pending';
+        
+        // Ambil data statistik lama untuk mempertahankan nilai completedCount/ongoing
+        let orderStats = JSON.parse(localStorage.getItem('orderStats')) || { pendingCount: 4, completedCount: 12 };
+        orderStats.pendingCount = rowCount;
+        
+        localStorage.setItem('orderStats', JSON.stringify(orderStats));
+    }
+
+    function openModal(title, user, category, desc, budget, deadline, rowId) {
+        currentRowId = rowId;
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-user').innerText = 'Dari: ' + user;
+        document.getElementById('modal-category').innerText = category;
+        document.getElementById('modal-desc').innerText = desc;
+        document.getElementById('modal-budget').innerText = budget;
+        document.getElementById('modal-deadline').innerText = deadline;
+        
+        document.getElementById('btn-modal-accept').onclick = () => { closeModal(); showFeedback('accept', title, rowId); };
+        document.getElementById('btn-modal-decline').onclick = () => { closeModal(); showFeedback('decline', title, rowId); };
+        
+        document.getElementById('projectModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('projectModal').style.display = 'none';
+    }
+
+    function showFeedback(type, title, rowId) {
+        currentRowId = rowId;
+        currentActionType = type; // Simpan tipe aksi (accept / decline)
+        
+        if (type === 'accept') {
+            document.getElementById('success-title').innerText = "Proyek Diterima!";
+            document.getElementById('success-msg').innerText = `Anda telah menyetujui proyek "${title}". Silakan cek menu Pesan untuk koordinasi lanjut.`;
+            document.getElementById('successOverlay').style.display = 'flex';
+            document.getElementById('successPopup').style.display = 'block';
+        } else {
+            document.getElementById('decline-msg').innerText = `Proyek "${title}" telah berhasil ditolak dan dihapus dari daftar.`;
+            document.getElementById('declineOverlay').style.display = 'flex';
+            document.getElementById('declinePopup').style.display = 'block';
+        }
+    }
+
+    function closeFeedback() {
+        document.getElementById('successOverlay').style.display = 'none';
+        document.getElementById('declineOverlay').style.display = 'none';
+        
+        if (currentRowId) {
+            const row = document.getElementById(currentRowId);
+            if (row) {
+                row.remove(); // Hapus baris dari tabel UI
+                
+                // --- LOGIKA PENAMBAHAN ONGOING PROJECT ---
+                if (currentActionType === 'accept') {
+                    let orderStats = JSON.parse(localStorage.getItem('orderStats')) || { pendingCount: 4, completedCount: 12 };
+                    
+                    // Tambah nilai ongoing project sebanyak 1
+                    orderStats.completedCount = parseInt(orderStats.completedCount) + 1;
+                    
+                    localStorage.setItem('orderStats', JSON.stringify(orderStats));
+                }
+            }
+            updatePendingCount(); // Update total pending dan simpan ke localStorage
+        }
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            closeModal();
+            document.getElementById('successOverlay').style.display = 'none';
+            document.getElementById('declineOverlay').style.display = 'none';
+        }
+    }
+
+    // Jalankan inisialisasi awal saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+        // --- 1. SINKRONISASI DATA PROFIL ---
+        const savedData = localStorage.getItem('userProfile');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            const nameElements = document.querySelectorAll('.profile-details h2, .user-info .name');
+            nameElements.forEach(el => el.textContent = data.name);
+            const roleElements = document.querySelectorAll('.profile-details p.role, .user-info .role');
+            roleElements.forEach(el => el.textContent = data.title);
+        }
+
+        // --- 2. INISIALISASI HITUNGAN AWAL ---
+        const totalOrders = document.querySelectorAll('.order-table .order-row').length;
+        
+        // Ambil data lama jika ada, jika belum ada set default (Ongoing/completed awal: 12)
+        let orderStats = JSON.parse(localStorage.getItem('orderStats'));
+        if (!orderStats) {
+            orderStats = {
+                pendingCount: totalOrders, 
+                completedCount: 12 // Nilai default default ongoing awal sesuai dashboard UI Anda
+            };
+            localStorage.setItem('orderStats', JSON.stringify(orderStats));
+        } else {
+            // Jika data sudah ada, sync jumlah baris real-time saat ini ke localStorage
+            orderStats.pendingCount = totalOrders;
+            localStorage.setItem('orderStats', JSON.stringify(orderStats));
+        }
+
+        document.getElementById('pending-count').innerText = orderStats.pendingCount + ' Pending';
+    });
+
+    </script>
+</body>
+</html>

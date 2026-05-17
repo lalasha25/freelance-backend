@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ Profile Settings - Kim Veny</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES (Konsisten dengan Dashboard) --- */
+        :root {
+            --bg-dark: #000060; 
+            --sidebar-bg: #FFFFFF;
+            --accent-lime: #CCFF00; 
+            --text-dark: #000033;
+            --card-bg: #FFFFFF;
+            --grey-text: #666666;
+            --input-bg: #F3F4F6;
+            --btn-blue: #1D1D9B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar (Sesuai Dashboard.html) --- */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--text-dark);
+            padding: 2rem 1.2rem 0 1.2rem;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+            background: #F8F8F8;
+            margin-bottom: 2rem;
+            outline: none;
+        }
+
+        nav { flex-grow: 1; }
+        nav ul { list-style: none; }
+        nav a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--grey-text);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: 0.3s;
+            margin-bottom: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background: #F0F4FF;
+            color: #2F54EB;
+        }
+
+        nav a i { width: 20px; margin-right: 15px; font-size: 1.1rem; }
+
+        .sidebar-footer {
+            background-color: #F0F0F0;
+            margin: 0 -1.2rem;
+            padding: 1rem 1.2rem;
+            margin-top: auto;
+        }
+
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .user-info .name { font-weight: 700; font-size: 0.9rem; }
+        .user-info .role { font-size: 0.75rem; color: var(--grey-text); }
+        .logout-icon { margin-left: auto; color: var(--grey-text); cursor: pointer; }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 3.5rem;
+        }
+
+        .header-profile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header-profile h1 { font-size: 2rem; font-weight: 700; }
+
+        .btn-save {
+            background: var(--accent-lime);
+            color: black;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* --- Profile Grid Layout --- */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Left Side: Avatar & Stats */
+        .profile-left { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        .card-avatar {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--accent-lime);
+            object-fit: cover;
+        }
+
+        .card-avatar h2 { font-size: 1.8rem; margin-bottom: 5px; }
+        .card-avatar p { color: var(--grey-text); margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+        .btn-change-photo {
+            background: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .card-stats {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .stat-label { color: var(--grey-text); font-weight: 500; }
+        .stat-value { font-weight: 700; }
+
+        /* Right Side: Form */
+        .card-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .form-group textarea { height: 120px; resize: none; line-height: 1.6; }
+
+        /* Tags Area */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: var(--accent-lime);
+            color: black;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag i { cursor: pointer; font-size: 0.7rem; }
+
+        .btn-add-tag {
+            background: var(--input-bg);
+            color: #999;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">FreeLanZ</div>
+            <div class="search-box">
+                <input type="text" placeholder="Search..">
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="../Dashboard/Dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="../UserFeed/UserFeed.html"><i class="fas fa-user"></i> User Feed</a></li>
+                    <li><a href="../Messages/Messages.html"><i class="fas fa-comment-dots"></i> Messages</a></li>
+                    <li><a href="../Order/Order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-user-cog"></i> Setting User</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=kim" alt="Kim Veny">
+                    <div class="user-info">
+                        <p class="name sync-name">Kim Veny</p> 
+                        <p class="role sync-title">UI/UX Designer</p>
+                    </div>
+                    <i class="fas fa-sign-out-alt logout-icon" onclick="window.location.href='../../ChooseRole.html'"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header-profile">
+                <h1>Profile Settings</h1>
+                <button class="btn-save">Save Change</button>
+            </header>
+
+            <div class="profile-grid">
+                <div class="profile-left">
+                    <div class="card-avatar">
+                    <div class="avatar-wrapper">
+                        <img src="https://i.pravatar.cc/300?u=kim" alt="Profile Picture">
+                    </div>
+                    <h2 class="sync-name">Kim Veny</h2>
+                    <p class="sync-title">UI/UX Designer</p>
+                    <button class="btn-change-photo">Change Photo</button>
+                </div>
+
+                    <div class="card-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Quick Stats</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Member Since</span>
+                            <span class="stat-value">Jan 2024</span>
+                        </div>
+                        <div class="stat-row" style="margin-bottom: 0;">
+                            <span class="stat-label">Response Time</span>
+                            <span class="stat-value">Within 1 hr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="input-name" value="Kim Veny">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Professional Title</label>
+                        <input type="text" id="input-title" value="Professional UI/UX Designer">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea>An innovative UI/UX Designer with a passion for building the next generation of digital products. By combining modern design principles with a futuristic visual approach, I help brands redefine their digital identity through immersive interfaces and high-impact design solutions that leave a lasting impression on every user.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tag</label>
+                        <div class="tags-container" id="tags-wrapper">
+                            <div class="tag">#Motion Graphics <i class="fas fa-times remove-tag"></i></div>
+                            <div class="tag">#Branding <i class="fas fa-times remove-tag"></i></div>
+                            <div class="tag">#UI Design <i class="fas fa-times remove-tag"></i></div>
+                            <div class="tag">#UX Design <i class="fas fa-times remove-tag"></i></div>
+                            <button type="button" class="btn-add-tag" id="btn-add-tag">+ Add Tag</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <script>
+    // Inisialisasi elemen-elemen
+    const inputName = document.getElementById('input-name');
+    const inputTitle = document.getElementById('input-title');
+    const bioArea = document.querySelector('textarea');
+    const tagsWrapper = document.getElementById('tags-wrapper');
+    const btnAddTag = document.getElementById('btn-add-tag');
+    const displayNames = document.querySelectorAll('.sync-name');
+    const displayTitles = document.querySelectorAll('.sync-title');
+
+    // --- 1. FUNGSI UNTUK MEMUAT DATA SAAT HALAMAN DIBUKA (PENTING!) ---
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedData = localStorage.getItem('userProfile');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+
+            // Masukkan data ke dalam input/form
+            if (inputName) inputName.value = data.name;
+            if (inputTitle) inputTitle.value = data.title;
+            if (bioArea) bioArea.value = data.bio;
+            
+            // Perbarui teks tampilan di halaman
+            displayNames.forEach(el => el.textContent = data.name);
+            displayTitles.forEach(el => el.textContent = data.title);
+
+            // Muat ulang Tags yang tersimpan
+            if (data.tags && data.tags.length > 0) {
+                // Hapus tag default yang ada di HTML terlebih dahulu
+                const existingTags = tagsWrapper.querySelectorAll('.tag');
+                existingTags.forEach(t => t.remove());
+
+                data.tags.forEach(tagText => {
+                    const newTag = document.createElement('div');
+                    newTag.className = 'tag';
+                    newTag.innerHTML = `${tagText} <i class="fas fa-times remove-tag"></i>`;
+                    tagsWrapper.insertBefore(newTag, btnAddTag);
+                });
+            }
+        }
+    });
+
+    // --- 2. LOGIKA PENYIMPANAN KE LOCALSTORAGE ---
+    document.querySelector('.btn-save').addEventListener('click', function() {
+        const profileData = {
+            name: inputName.value,
+            title: inputTitle.value,
+            bio: bioArea.value,
+            // Mengambil semua teks dari tag yang ada
+            tags: Array.from(document.querySelectorAll('.tag')).map(t => t.innerText.trim())
+        };
+
+        localStorage.setItem('userProfile', JSON.stringify(profileData));
+        alert('Profil berhasil disimpan!');
+    });
+
+    // --- 3. SINKRONISASI REAL-TIME (Sambil mengetik) ---
+    inputName.addEventListener('input', function() {
+        displayNames.forEach(el => el.textContent = this.value);
+    });
+
+    inputTitle.addEventListener('input', function() {
+        displayTitles.forEach(el => el.textContent = this.value);
+    });
+
+    // --- 4. LOGIKA TAMBAH & HAPUS TAG ---
+    tagsWrapper.addEventListener('click', function(e) {
+        if (e.target.classList.contains('fa-times')) {
+            e.target.parentElement.remove();
+        }
+    });
+
+    btnAddTag.addEventListener('click', function() {
+        const tagName = prompt("Masukkan nama tag baru:");
+        if (tagName && tagName.trim() !== "") {
+            const newTag = document.createElement('div');
+            newTag.className = 'tag';
+            const formattedName = tagName.startsWith('#') ? tagName : '#' + tagName;
+            newTag.innerHTML = `${formattedName} <i class="fas fa-times remove-tag"></i>`;
+            tagsWrapper.insertBefore(newTag, btnAddTag);
+        }
+    });
+</script>
+
+</body>
+</html>

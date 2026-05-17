@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ - User Feed</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- MENGAMBIL CSS DARI DASHBOARD.HTML --- */
+        :root {
+            --bg-dark: #000060;
+            --sidebar-bg: #FFFFFF;
+            --accent-lime: #CCFF00;
+            --text-dark: #000033;
+            --card-bg: #FFFFFF;
+            --grey-text: #666666;
+            --btn-blue: #2F54EB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-dark); color: white; }
+        .container { display: flex; min-height: 100vh; }
+
+        /* Sidebar (Sama dengan Dashboard.html) */
+        .sidebar {
+            width: 260px; background: var(--sidebar-bg); color: var(--text-dark);
+            padding: 2rem 1.2rem 0 1.2rem; display: flex; flex-direction: column;
+            position: sticky; top: 0; height: 100vh;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; font-style: italic; margin-bottom: 2.5rem; }
+        .search-box input {
+            width: 100%; padding: 12px 15px; border-radius: 10px;
+            border: 1px solid #E0E0E0; background: #F8F8F8; margin-bottom: 2rem; outline: none;
+        }
+        nav ul { list-style: none; }
+        nav a {
+            display: flex; align-items: center; padding: 12px 15px; text-decoration: none;
+            color: var(--grey-text); font-weight: 500; border-radius: 8px; margin-bottom: 5px;
+        }
+        nav a i { width: 20px; margin-right: 15px; font-size: 1.1rem; }
+        
+        /* Indikator Aktif untuk User Feed */
+        nav a.active { background: #F0F4FF; color: var(--btn-blue); }
+
+        .sidebar-footer {
+            background-color: #F0F0F0; margin: 0 -1.2rem; padding: 1rem 1.2rem; margin-top: auto;
+        }
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .user-info .name { font-weight: 700; font-size: 0.9rem; }
+        .user-info .role { font-size: 0.75rem; color: var(--grey-text); }
+        .logout-icon { margin-left: auto; color: var(--grey-text); cursor: pointer; }
+
+        /* --- CONTENT KHUSUS USER FEED --- */
+        .main-content { flex: 1; padding: 2.5rem 3.5rem; position: relative; }
+
+        .profile-header {
+            display: flex; flex-direction: column; align-items: flex-start;
+            margin-top: 1rem; margin-bottom: 3rem;
+        }
+
+        .profile-img-container {
+            position: relative; margin-bottom: 1.5rem;
+        }
+        .profile-main-img {
+            width: 180px; height: 150px; border-radius: 50%;
+            border: 4px solid var(--accent-lime); object-fit: cover;
+        }
+
+        .profile-details { text-align: center; }
+        .profile-details h2 { font-size: 2rem; margin-bottom: 5px; }
+        .profile-details p.role { opacity: 0.7; margin-bottom: 10px; }
+        .tags { display: flex; gap: 10px; justify-content: center; font-size: 0.8rem; opacity: 0.6; }
+
+        .stats-container {
+            display: flex; 
+            gap: 60px; 
+            margin-left: 50px; 
+            align-items: center;
+        }
+        .stat-item { 
+            text-align: center; 
+            position: relative; 
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: ''; 
+            position: absolute; 
+            right: -20px; 
+            top: 15%;
+            height: 70%; 
+            width: 1px; 
+            background: rgba(255,255,255,0.3);
+        }
+
+        .stat-value { font-size: 1.5rem; font-weight: 800; display: block; }
+        .stat-value.lime { color: var(--accent-lime); }
+        .stat-label { font-size: 0.8rem; opacity: 0.6; }
+
+        .action-buttons {
+            display: flex; gap: 15px; margin-top: 2rem;
+        }
+        .btn {
+            padding: 12px 25px; border-radius: 10px; font-weight: 700;
+            border: none; cursor: pointer; text-transform: uppercase;
+        }
+        .btn-edit { background: #1D1D8F; color: white; }
+        .btn-hire { background: var(--accent-lime); color: black; }
+
+        .bio {
+            max-width: 800px; text-align: lefy; line-height: 1.6;
+            margin: 2rem 0; opacity: 0.9; font-size: 0.95rem;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-section h3 { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .portfolio-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px;
+        }
+        .portfolio-item {
+            aspect-ratio: 9/16; background: #222; border-radius: 15px;
+            overflow: hidden; position: relative; cursor: pointer;
+        }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; }
+        .portfolio-item .views {
+            position: absolute; bottom: 10px; left: 10px;
+            font-size: 0.7rem; display: flex; align-items: center; gap: 5px;
+        }
+        .upload-placeholder {
+            border: 2px dashed rgba(255,255,255,0.2);
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; color: var(--accent-lime); font-size: 0.8rem;
+            text-align: center; padding: 10px; font-weight: 700;
+        }
+        /* Container Modal Utama */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-content-new {
+            background: #FFFFFF;
+            width: 450px;
+            border-radius: 40px; /* Sangat membulat sesuai gambar */
+            overflow: hidden;
+            color: #000;
+            padding-bottom: 30px;
+        }
+
+        /* Header warna Lime */
+        .modal-header-lime {
+            background: #CCFF00; /* Warna aksen lime */
+            height: 60px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 25px;
+        }
+
+        .close-modal {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #000;
+        }
+
+        /* Body Modal */
+        .modal-body-new {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .modal-body-new h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        /* Area Dropzone Biru Muda */
+        .upload-dropzone {
+            background: #F0F4FF;
+            border: 2px dashed #2F54EB;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .upload-dropzone i {
+            color: #2F54EB;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-dropzone p {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .upload-link {
+            color: #2F54EB;
+            text-decoration: underline;
+        }
+
+        /* Form Input */
+        .input-group-new {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group-new label {
+            display: block;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .input-group-new input, 
+        .input-group-new textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #000;
+            border-radius: 12px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .input-group-new textarea {
+            height: 120px;
+            resize: none;
+            background: #F8F8F8;
+        }
+
+        /* Tombol Upload Utama (Kapsul Lime) */
+        .btn-main-upload {
+            background: #CCFF00;
+            color: #000;
+            border: none;
+            width: 70%;
+            padding: 15px;
+            border-radius: 50px; /* Bentuk kapsul */
+            font-weight: 800;
+            font-size: 1rem;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(204, 255, 0, 0.3);
+            transition: 0.2s;
+        }
+
+        .btn-main-upload:hover {
+            transform: scale(1.05);
+        }
+
+        /* CSS Khusus untuk Video Player ala Shorts/Reels */
+        #videoPlayerModal .modal-content-new {
+            width: 90%;
+            max-width: 400px; /* Lebar ramping ala HP */
+            height: 85vh;     /* Tinggi vertikal */
+            background: #000;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #videoPlayerModal .modal-body-new {
+            flex: 1;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        #videoIframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Video memenuhi area modal */
+        }
+
+        /* Tombol tutup transparan di pojok kanan atas video */
+        #videoPlayerModal .modal-header-lime {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+            z-index: 10;
+            height: 60px;
+            border: none;
+        }
+
+        #videoPlayerModal .close-modal {
+            color: #FFF;
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">FreeLanZ</div>
+            <div class="search-box"><input type="text" placeholder="Search.."></div>
+
+            <nav id="sidebar-nav">
+                <ul>
+                    <li><a href="../Dashboard/Dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-user"></i> User Feed</a></li>
+                    <li><a href="../Messages/Messages.html"><i class="fas fa-comment-dots"></i> Messages</a></li>
+                    <li><a href="../Order/Order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="../SettingUser/SettingUser.html"><i class="fas fa-user-cog"></i> Setting User</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=kim" alt="Kim Veny">
+                    <div class="user-info">
+                        <p class="name">Kim Veny</p>
+                        <p class="role">UI/UX Designer</p>
+                    </div>
+                    <i class="fas fa-sign-out-alt logout-icon" onclick="window.location.href='../../ChooseRole.html'"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="profile-header">
+                <div style="display: flex; align-items: center;">
+                    <div class="profile-img-container">
+                        <img src="https://i.pravatar.cc/150?u=kim" class="profile-main-img" alt="Kim Veny">
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="profile-details" style="text-align: left;">
+                            <h2>Kim Veny</h2>
+                            <p class="role">UI/UX Designer</p>
+                            <div class="tags">
+                                <span>#Motion_Graphics</span> <span>#Branding</span> <span>#UI_Design</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">4.9</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">42+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value lime">12.5k</span>
+                            <span class="stat-label">Views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="bio">
+                    An innovative UI/UX Designer with a passion for building the next generation of digital products. By combining modern design principles with a futuristic visual approach, I help brands redefine their digital identity through immersive interfaces and high-impact design solutions that leave a lasting impression on every user.
+                </p>
+
+                <div class="action-buttons">
+                    <a href="../SettingUser/SettingUser.html" class="btn btn-edit">Edit Profile</a>
+                    <button class="btn btn-hire">Hire Me Now!</button>
+                </div>
+            </div>
+
+            <div class="portfolio-section">
+                <h3>Featured Portfolios</h3>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-video="../../Asset/Video_1.MP4">
+                        <img src="../../Asset/Thumbnail_1.JPEG" alt="P1">
+                        <div class="views"><i class="fas fa-play"></i> 12k</div>
+                    </div>
+
+                    <div class="portfolio-item" data-video="../../Asset/Video_2.MP4">
+                        <img src="../../Asset/Thumbnail_2.jpeg" alt="P2">
+                        <div class="views"><i class="fas fa-play"></i> 6k</div>
+                    </div>
+
+                    <div class="portfolio-item" data-video="../../Asset/Video_3.MP4">
+                        <img src="../../Asset/Thumbnail_3.PNG" alt="P3">
+                        <div class="views"><i class="fas fa-play"></i> 3k</div>
+                    </div>
+
+                    <div class="portfolio-item" data-video="../../Asset/Video_4.MP4">
+                        <img src="../../Asset/Thumbnail_4.PNG" alt="P4">
+                        <div class="views"><i class="fas fa-play"></i> 10k</div>
+                    </div>
+
+                    <div class="portfolio-item upload-placeholder">
+                        <i class="fas fa-plus"></i>
+                        <p>Upload Video</p>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="uploadModal" class="modal-overlay">
+        <div class="modal-content-new">
+            <div class="modal-header-lime">
+                <span class="close-modal" id="closeModal">&times;</span>
+            </div>
+            
+            <div class="modal-body-new">
+                <h2>Upload Video Project</h2>
+                <p class="subtitle">Share your project details and requirements to find the best freelancer for your needs.</p>
+
+                <div class="upload-dropzone">
+                    <i class="fas fa-upload"></i>
+                    <p>Drag your video here or click to <span class="upload-link">upload</span></p>
+                    <input type="file" id="fileInput" hidden accept="video/*">
+                </div>
+
+                <div class="input-group-new">
+                    <label>Video Name</label>
+                    <input type="text" placeholder="Christmas Video Editing">
+                </div>
+
+                <div class="input-group-new">
+                    <label>Description</label>
+                    <textarea placeholder="High-quality edits with festive effects, smooth transitions, and cinematic vibes."></textarea>
+                </div>
+
+                <button class="btn-main-upload">Upload Video</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content-new" style="text-align: center; padding: 40px 20px;">
+            <div style="margin-bottom: 20px;">
+                <div style="width: 80px; height: 80px; background: #CCFF00; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                    <i class="fas fa-check" style="font-size: 2.5rem; color: #000;"></i>
+                </div>
+            </div>
+            <h2 style="font-weight: 800; margin-bottom: 10px;">Upload Success!</h2>
+            <p class="subtitle">Your video project has been uploaded successfully and is now visible on your profile.</p>
+            
+            <button id="closeSuccess" class="btn-main-upload" style="width: 100%;">Great!</button>
+        </div>
+    </div>  
+
+    <div id="videoPlayerModal" class="modal-overlay" style="backdrop-filter: blur(10px);">
+        <div class="modal-content-new">
+            <div class="modal-header-lime">
+                <span class="close-modal" id="closeVideo">&times;</span>
+            </div>
+            <div class="modal-body-new">
+                <iframe id="videoIframe" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+        <script>
+            // Elemen Modal Input
+            const uploadModal = document.getElementById('uploadModal');
+            const btnOpen = document.querySelector('.upload-placeholder');
+            const btnCloseForm = document.getElementById('closeModal');
+            const btnSubmitUpload = document.querySelector('.btn-main-upload');
+
+            const videoPlayerModal = document.getElementById('videoPlayerModal');
+            const videoIframe = document.getElementById('videoIframe');
+            const btnCloseVideo = document.getElementById('closeVideo');
+            const portfolioItems = document.querySelectorAll('.portfolio-item:not(.upload-placeholder)');
+
+            // Elemen Modal Sukses
+            const successModal = document.getElementById('successModal');
+            const btnCloseSuccess = document.getElementById('closeSuccess');
+
+            // Elemen Input File
+            const dropzone = document.querySelector('.upload-dropzone');
+            const fileInput = document.getElementById('fileInput');
+
+            // --- LOGIKA LOAD DATA DARI LOCALSTORAGE ---
+            window.addEventListener('DOMContentLoaded', () => {
+                const savedData = localStorage.getItem('userProfile');
+
+                if (savedData) {
+                    const data = JSON.parse(savedData);
+
+                    // 1. Update Nama
+                    const nameElements = document.querySelectorAll('.profile-details h2, .user-info .name');
+                    nameElements.forEach(el => el.textContent = data.name);
+
+                    // 2. Update Role/Title
+                    const roleElements = document.querySelectorAll('.profile-details p.role, .user-info .role');
+                    roleElements.forEach(el => el.textContent = data.title);
+
+                    // 3. Update Bio
+                    const bioElement = document.querySelector('.bio');
+                    if (bioElement) bioElement.textContent = data.bio;
+
+                    // 4. Update Tags
+                    const tagsContainer = document.querySelector('.tags');
+                    if (tagsContainer) {
+                        tagsContainer.innerHTML = ''; // Kosongkan tag lama
+                        data.tags.forEach(tagText => {
+                            const span = document.createElement('span');
+                            // Pastikan format tag konsisten menggunakan underscore jika perlu, 
+                            // atau sesuaikan dengan desain Anda
+                            span.textContent = tagText.replace(' ', '_'); 
+                            tagsContainer.appendChild(span);
+                        });
+                    }
+                }
+
+                const viewsElement = document.querySelector('.stat-value.lime');
+                if (viewsElement) {
+                    const currentViews = viewsElement.textContent.trim();
+                    // Simpan nilai views ke localStorage agar bisa dibaca Dashboard
+                    localStorage.setItem('userViews', currentViews);
+                }
+            });
+
+            // Buka Modal Form
+            btnOpen.onclick = () => uploadModal.style.display = "flex";
+
+            // Tutup Modal Form (Tanda Silang)
+            btnCloseForm.onclick = () => uploadModal.style.display = "none";
+
+            // Klik Dropzone memicu Pilih File
+            dropzone.onclick = () => fileInput.click();
+
+            // LOGIKA UTAMA: Klik Tombol Upload
+            btnSubmitUpload.onclick = () => {
+                // Di sini biasanya ada proses upload ke server
+                // Untuk sekarang, kita langsung simulasikan sukses:
+                
+                uploadModal.style.display = "none"; // Tutup form input
+                successModal.style.display = "flex"; // Tampilkan notifikasi sukses
+            };
+
+            // Tutup Modal Sukses
+            btnCloseSuccess.onclick = () => {
+                successModal.style.display = "none";
+            };
+
+            // Tutup jika klik di luar area modal
+            window.onclick = (event) => {
+                if (event.target == uploadModal) uploadModal.style.display = "none";
+                if (event.target == successModal) successModal.style.display = "none";
+            }
+
+            // Fungsi untuk membuka video
+            // Fungsi untuk membuka video (Sudah benar, tinggal pastikan ini ada di script Anda)
+            portfolioItems.forEach(item => {
+                item.onclick = () => {
+                    const videoSrc = item.getAttribute('data-video');
+                    if (videoSrc) {
+                        // Jika menggunakan link YouTube biasa, pastikan formatnya /embed/ agar bisa diputar di iframe
+                        videoIframe.src = videoSrc; 
+                        videoPlayerModal.style.display = "flex";
+                    }
+                };
+            });
+
+            // Fungsi untuk menutup video
+            btnCloseVideo.onclick = () => {
+                videoPlayerModal.style.display = "none";
+                videoIframe.src = ""; // Stop video
+            };
+
+            // Update window.onclick untuk mencakup videoPlayerModal
+            window.onclick = (event) => {
+                if (event.target == uploadModal) uploadModal.style.display = "none";
+                if (event.target == successModal) successModal.style.display = "none";
+                if (event.target == videoPlayerModal) {
+                    videoPlayerModal.style.display = "none";
+                    videoIframe.src = "";
+                }
+            }
+        </script>
+
+    </body>
+</html>

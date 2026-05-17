@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #0e056d; /* Biru Navy Tua */
+            --bg-darker: #080345;
+            --neon-lime: #d4ff00; /* Warna Hijau Stabilo */
+            --text-white: #ffffff;
+            --text-muted: #8a88b5;
+            --card-light: #fdf2f2;
+            --blue-accent: #0055ff;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+        }
+
+        /* HEADER */
+        /* --- HEADER & NAVBAR (Sesuai Explore.html) --- */
+header { 
+    width: 100%; 
+    margin-bottom: 30px; /* Tambahkan margin agar tidak menempel ke konten bawah */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    width: 100%;
+    box-sizing: border-box; /* Sesuaikan padding agar sejajar dengan container dashboard */
+}
+
+.logo {
+    color: #ccff00; /* Kuning stabilo */
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a.active {
+    color: #ccff00;
+    border-bottom: 2px solid #ccff00;
+    padding-bottom: 5px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-icon {
+    width: 35px;
+    height: 35px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+}
+
+        /* HERO SECTION */
+        .project-status {
+            background: white;
+            color: black;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .project-status::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #ccff00;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .hero-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .hero-title h1 {
+            color: var(--neon-lime);
+            font-size: 36px;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .hero-title p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .collab-card {
+            background: var(--card-light);
+            color: #333;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 220px;
+        }
+
+        .collab-info span { font-size: 11px; display: block; color: #777; }
+        .collab-info strong { font-size: 14px; }
+
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            background: #ccc;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        /* STEPPER */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 60px 0;
+        }
+
+        .stepper::before {
+            content: "";
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100px;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--blue-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(0, 85, 255, 0.4);
+        }
+
+        .step.active .step-icon {
+            background: var(--bg-deep);
+            border: 2px solid var(--blue-accent);
+            color: var(--blue-accent);
+        }
+
+        .step.todo .step-icon {
+            background: white;
+            color: #333;
+        }
+
+        .step p { font-size: 12px; font-weight: 600; color: var(--neon-lime); }
+        .step.todo p { color: var(--text-muted); }
+
+        /* WORK SECTION */
+        .work-title {
+            color: var(--neon-lime);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .tab {
+            padding-bottom: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+
+        .tab.active {
+            opacity: 1;
+            border-bottom: 3px solid var(--neon-lime);
+        }
+
+        /* PROJECT CARDS */
+        .project-card {
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .project-card:hover { background: rgba(255,255,255,0.06); }
+
+        .card-left h3 {
+            font-size: 16px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag-small {
+            font-size: 9px;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            opacity: 0.6;
+        }
+
+        .card-left p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 8px 0 15px;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 10px;
+            color: var(--neon-lime);
+        }
+
+        .bar {
+            width: 150px;
+            height: 4px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .fill {
+            height: 100%;
+            background: var(--neon-lime);
+            box-shadow: 0 0 10px var(--neon-lime);
+        }
+
+        .status-pill {
+            background: var(--neon-lime);
+            color: black;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .status-pill.revision {
+            background: #ffcc00;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">FreeLanZ</div>
+            <ul class="nav-links">
+                <li><a href="../Explore/Explore.html">EXPLORE</a></li>
+                <li><a href="../Chat/Chat.html">CHAT</a></li>
+                <li><a href="#" class=" active">PROJECT</a></li>
+            </ul>
+            
+            <div class="user-profile" onclick="window.location.href='../UserProfile.html'">
+                <span>LINATA SATORO</span>
+                <div class="user-icon"><i class="fas fa-user"></i></div>
+            </div>
+        </nav>
+    </header>
+
+<div class="container">
+    
+
+    <div class="project-status">PROJECT ON TRACK</div>
+    <div class="hero-main">
+        <div class="hero-title">
+            <h1>MOBILE APP COFFEE</h1>
+            <p>Project #FLZ-2024-001 • Last Update: 10m ago</p>
+        </div>
+        <div class="collab-card">
+            <div class="collab-info">
+                <span>Collaboration with</span>
+                <strong>Elena Visions</strong>
+            </div>
+            <div class="avatar-circle">
+                <img src="https://i.pravatar.cc/40?img=32" alt="Elena">
+            </div>
+        </div>
+    </div>
+
+    <div class="stepper">
+        <div class="step">
+            <div class="step-icon">✓</div>
+            <p>Request</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">✓</div>
+            <p>In Progress</p>
+        </div>
+        <div class="step active">
+            <div class="step-icon">03</div>
+            <p>Review</p>
+        </div>
+        <div class="step todo">
+            <div class="step-icon">04</div>
+            <p>Completed</p>
+        </div>
+    </div>
+
+    <div class="work-section">
+        <div class="work-title">WORK PROJECT</div>
+        <div class="tabs">
+            <div class="tab active">ONGOING (8)</div>
+            <div class="tab">COMPLETED (6)</div>
+        </div>
+
+        <div class="project-list">
+            <div class="project-card">
+                <div class="card-left">
+                    <h3>CLOUDSCALE AI INTERFACE <span class="tag-small">UI/UX</span></h3>
+                    <p>Developing a data-heavy dashboard for enterprise AI monitoring.</p>
+                    <div class="progress-container">
+                        <div class="bar"><div class="fill" style="width: 65%;"></div></div>
+                        <span>65/100</span>
+                    </div>
+                </div>
+                <a href="#" class="status-pill">IN PROGRESS</a>
+            </div>
+
+            <div class="project-card">
+                <div class="card-left">
+                    <h3>Z-CRYPT WALLET DESIGN <span class="tag-small">MOBILE</span></h3>
+                    <p>Designing a secure and minimal crypto wallet for mobile platforms.</p>
+                    <div class="progress-container">
+                        <div class="bar"><div class="fill" style="width: 20%;"></div></div>
+                        <span>20/100</span>
+                    </div>
+                </div>
+                <a href="#" class="status-pill revision">NEEDS REVISION</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

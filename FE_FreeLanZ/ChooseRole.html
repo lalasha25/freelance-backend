@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Role</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;0,900;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #05044a;
+            /* Pola garis grid latar belakang */
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 60px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Tombol Back to Gateway */
+        .back-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #ccff00;
+            color: #000;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Card Utama Putih (Ditingkatkan skalanya agar lebih megah) */
+        .card-container {
+            background-color: #ffffff;
+            border-radius: 60px;
+            padding: 80px 70px;
+            width: 100%;
+            max-width: 820px;
+            /* Ditambah dari 720px agar seimbang dengan font baru */
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .subtitle-top {
+            font-style: italic;
+            color: #666;
+            font-size: 28px;
+            /* Diperbesar */
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 76px;
+            /* Diperbesar signifikan */
+            font-weight: 900;
+            color: #111;
+            line-height: 1.05;
+            letter-spacing: 1px;
+        }
+
+        .title-blue {
+            font-size: 84px;
+            /* Diperbesar signifikan */
+            font-weight: 900;
+            color: #2b6eff;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: #888;
+            font-size: 20px;
+            margin-bottom: 60px;
+        }
+
+        /* Pembungkus Pilihan Role */
+        .roles-wrapper {
+            display: flex;
+            gap: 40px;
+            /* Jarak antar card diperlebar */
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        /* Card untuk masing-masing Role */
+        .role-card {
+            flex: 1;
+            border-radius: 35px;
+            padding: 50px 30px 40px 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 280px;
+            /* Dinaikkan dari 240px */
+            border: none;
+            outline: none;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .freelancer-card {
+            background-color: #1bf2ff;
+        }
+
+        .client-card {
+            background-color: #42a5f5;
+        }
+
+        /* Ukuran Icon Diperbesar */
+        .role-icon {
+            width: 110px;
+            /* Dinaikkan dari 90px */
+            height: 110px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        /* Label Pilihan Role Putih */
+        .role-label {
+            background-color: #ffffff;
+            color: #000;
+            font-weight: 700;
+            font-size: 18px;
+            /* Dinaikkan dari 16px */
+            padding: 14px 28px;
+            border-radius: 50px;
+            white-space: nowrap;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer Link */
+        .footer-text {
+            color: #777;
+            font-size: 20px;
+        }
+
+        .login-link {
+            color: #05044a;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Responsive Breakpoint untuk Layar Kecil/Tablet */
+        @media (max-width: 768px) {
+            .roles-wrapper {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .card-container {
+                padding: 50px 30px;
+            }
+
+            .title {
+                font-size: 50px;
+            }
+
+            .title-blue {
+                font-size: 56px;
+            }
+
+            .back-btn {
+                position: static;
+                margin-bottom: 30px;
+                display: inline-flex;
+            }
+
+            body {
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#" class="back-btn">
+        <span></span> Back To Gateway
+    </a>
+
+    <div class="card-container">
+        <p class="subtitle-top">Hellooo,</p>
+        <h1 class="title">WELCOME</h1>
+        <h1 class="title-blue">ABOARD!</h1>
+        <p class="instruction">Choose the role that fits you best!</p>
+
+        <div class="roles-wrapper">
+            <button class="role-card freelancer-card" onclick="selectRole('Freelancer')">
+                <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#05044a" stroke-width="2">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                </svg>
+                <span class="role-label">I am a Freelancer</span>
+            </button>
+
+            <button class="role-card client-card" onclick="selectRole('Client')">
+                <svg class="role-icon" viewBox="0 0 24 24" fill="none" stroke="#05044a" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <span class="role-label">I am a Client</span>
+            </button>
+        </div>
+
+        <p class="footer-text">Already have an account? <span class="login-link" onclick="goToLogin()">Log_In</span></p>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            if (role === 'Freelancer') {
+                // Mengarahkan ke halaman registrasi freelancer
+                window.location.href = 'Freelancer/Register/regisFreelance.html';
+            } else if (role === 'Client') {
+                // Mengarahkan ke halaman registrasi client
+                window.location.href = 'User/Register/regisUser.html';
+            }
+        }
+
+        function goToLogin() {
+            // Mengarahkan ke halaman Login
+            window.location.href = 'login.html?role=freelancer';
+        }
+    </script>
+</body>
+
+</html>

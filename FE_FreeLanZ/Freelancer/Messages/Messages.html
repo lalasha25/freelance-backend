@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ - Messages</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- MENGGUNAKAN ROOT & BASE DARI DASHBOARD --- */
+        :root {
+            --bg-dark: #000060; 
+            --sidebar-bg: #FFFFFF;
+            --accent-lime: #CCFF00; 
+            --text-dark: #000033;
+            --grey-text: #666666;
+            --msg-bubble-left: #FFFFFF;
+            --msg-bubble-right: #CCFF00;
+            --chat-bg: #111181; /* Biru sedikit lebih terang untuk area chat */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            overflow: hidden; /* Mencegah scroll body utama */
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* --- SIDEBAR (Sama dengan Dashboard.html) --- */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--text-dark);
+            padding: 2rem 1.2rem 0 1.2rem;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 800; font-style: italic; margin-bottom: 2.5rem; color: var(--text-dark); }
+        .search-box input { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #E0E0E0; background: #F8F8F8; margin-bottom: 2rem; outline: none; }
+        
+        nav { flex-grow: 1; }
+        nav ul { list-style: none; }
+        nav a { display: flex; align-items: center; padding: 12px 15px; text-decoration: none; color: var(--grey-text); font-weight: 500; border-radius: 8px; transition: 0.3s; margin-bottom: 5px; }
+        nav a:hover, nav a.active { background: #F0F4FF; color: #2F54EB; }
+        nav a i { width: 20px; margin-right: 15px; font-size: 1.1rem; }
+
+        .sidebar-footer { background-color: #F0F0F0; margin: 0 -1.2rem; padding: 1rem 1.2rem; margin-top: auto; }
+        .user-profile { display: flex; align-items: center; gap: 12px; }
+        .user-profile img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+        .user-info .name { font-weight: 700; font-size: 0.9rem; color: var(--text-dark); }
+        .user-info .role { font-size: 0.75rem; color: var(--grey-text); }
+        .logout-icon { margin-left: auto; color: var(--grey-text); cursor: pointer; }
+
+        /* --- MESSAGES CONTENT --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            padding: 2rem;
+            gap: 20px;
+        }
+
+        /* Daftar Pesan (Kiri) */
+        .messages-list {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .messages-list h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .chat-item {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chat-item img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+        }
+
+        .chat-info { flex: 1; }
+        .chat-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
+        .chat-info p { font-size: 0.75rem; color: var(--grey-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+        
+        .chat-meta { text-align: right; }
+        .chat-meta span { font-size: 0.65rem; color: var(--grey-text); }
+        .unread-dot { width: 10px; height: 10px; background: var(--accent-lime); border-radius: 50%; margin-left: auto; margin-top: 5px; }
+
+        /* Area Chat (Kanan) */
+        .chat-window {
+            flex: 1;
+            background: #000099;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .chat-header img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--accent-lime); }
+        .status-dot { color: var(--accent-lime); font-size: 0.7rem; margin-top: 4px; display: block;}
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bubble {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .bubble .time {
+            display: block;
+            font-size: 0.65rem;
+            margin-top: 8px;
+            text-align: right;
+            opacity: 0.7;
+        }
+
+        .bubble.left {
+            background: var(--msg-bubble-left);
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .bubble.right {
+            background: var(--msg-bubble-right);
+            color: var(--text-dark);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+            font-weight: 500;
+        }
+
+        /* Input Pesan */
+        .chat-input-area {
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .input-wrapper i { color: var(--grey-text); cursor: pointer; }
+
+        .btn-send {
+            background: var(--accent-lime);
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">FreeLanZ</div>
+            <div class="search-box">
+                <input type="text" placeholder="Search..">
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="../Dashboard/Dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                    <li><a href="../UserFeed/UserFeed.html"><i class="fas fa-user"></i> User Feed</a></li>
+                    <li><a href="#" class="active"><i class="fas fa-comment-dots"></i> Messages</a></li>
+                    <li><a href="../Order/Order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="../SettingUser/SettingUser.html"><i class="fas fa-user-cog"></i> Setting User</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=kim" alt="Kim Veny">
+                    <div class="user-info">
+                        <p class="name">Kim Veny</p>
+                        <p class="role">UI/UX Designer</p>
+                    </div>
+                    <i class="fas fa-sign-out-alt logout-icon" onclick="window.location.href='../../ChooseRole.html'"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="messages-list">
+                <h2>Messages</h2>
+                <div class="chat-item">
+                    <img src="https://i.pravatar.cc/150?u=zelika" alt="Zelika">
+                    <div class="chat-info">
+                        <h4>Zelika Lutfy</h4>
+                        <p>I love the latest edit!</p>
+                    </div>
+                    <div class="chat-meta">
+                        <span>2m ago</span>
+                        <div class="unread-dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-window">
+                <div class="chat-header">
+                    <img src="https://i.pravatar.cc/150?u=zelika" alt="Zelika">
+                    <div>
+                        <h3 style="font-size: 1.1rem;">Zelika Lutfy</h3>
+                        <span class="status-dot"><i class="fas fa-circle"></i> Online</span>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatContainer">
+                    <div class="bubble left">
+                        Hi Veny! Can we discuss a revision for the transition at the 0:45 mark? I'd like it to have more of a 'TikTok style' vibe.
+                        <span class="time">12.39</span>
+                    </div>
+
+                    <div class="bubble right">
+                        Sure, Zelika! I can add a glitch effect or a smooth zoom-in. Which one do you prefer?
+                        <span class="time">12.39</span>
+                    </div>
+                </div>
+
+                <form class="chat-input-area" id="messageForm">
+                    <div class="input-wrapper">
+                        <i class="fas fa-plus"></i>
+                        <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                        <i class="far fa-smile"></i>
+                    </div>
+                    <button type="submit" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // JS Sederhana untuk mengirim pesan
+        const form = document.getElementById('messageForm');
+        const input = document.getElementById('messageInput');
+        const container = document.getElementById('chatContainer');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (input.value.trim() !== "") {
+                const now = new Date();
+                const timeStr = now.getHours() + "." + now.getMinutes().toString().padStart(2, '0');
+                
+                const newMsg = `
+                    <div class="bubble right">
+                        ${input.value}
+                        <span class="time">${timeStr}</span>
+                    </div>
+                `;
+                container.innerHTML += newMsg;
+                input.value = "";
+                container.scrollTop = container.scrollHeight; // Auto scroll ke bawah
+            }
+        });
+
+
+        // --- LOGIKA LOAD DATA DARI LOCALSTORAGE ---
+            window.addEventListener('DOMContentLoaded', () => {
+                const savedData = localStorage.getItem('userProfile');
+
+                if (savedData) {
+                    const data = JSON.parse(savedData);
+
+                    // 1. Update Nama
+                    const nameElements = document.querySelectorAll('.profile-details h2, .user-info .name');
+                    nameElements.forEach(el => el.textContent = data.name);
+
+                    // 2. Update Role/Title
+                    const roleElements = document.querySelectorAll('.profile-details p.role, .user-info .role');
+                    roleElements.forEach(el => el.textContent = data.title);
+
+                    // 3. Update Bio
+                    const bioElement = document.querySelector('.bio');
+                    if (bioElement) bioElement.textContent = data.bio;
+
+                    // 4. Update Tags
+                    const tagsContainer = document.querySelector('.tags');
+                    if (tagsContainer) {
+                        tagsContainer.innerHTML = ''; // Kosongkan tag lama
+                        data.tags.forEach(tagText => {
+                            const span = document.createElement('span');
+                            // Pastikan format tag konsisten menggunakan underscore jika perlu, 
+                            // atau sesuaikan dengan desain Anda
+                            span.textContent = tagText.replace(' ', '_'); 
+                            tagsContainer.appendChild(span);
+                        });
+                    }
+                }
+            });
+    </script>
+</body>
+</html>

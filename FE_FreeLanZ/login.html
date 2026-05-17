@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Lanzer - Identify Self</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #00016D;
+            overflow-x: hidden;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            background-image: 
+                linear-gradient(#ffffff 1px, transparent 1px), 
+                linear-gradient(90deg, #ffffff 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* Polygons */
+        .polygon {
+            position: absolute;
+            background-color: white;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .poly-1 {
+            top: 10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            transform: rotate(12deg);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .poly-2 {
+            bottom: -10%;
+            left: 20%;
+            width: 300px;
+            height: 300px;
+            transform: rotate(-12deg);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* Custom Shadow & Transitions */
+        .login-card {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .login-btn {
+            background-color: #CCFF00;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #b8e600;
+            transform: translateY(-2px);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Hide Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative py-10 px-6">
+    
+    <div class="grid-bg"></div>
+    <div class="polygon poly-1"></div>
+    <div class="polygon poly-2"></div>
+
+    <div class="container max-w-[1250px] mx-auto flex flex-col md:flex-row items-center justify-between relative z-10 w-full">
+        
+        <div class="text-white mb-12 md:mb-0 md:mr-10 text-center md:text-left">
+            <p class="text-[20px] md:text-[24px] font-extrabold opacity-80">Hi,</p>
+            <h1 class="text-[56px] md:text-[72px] lg:text-[86px] font-bold leading-[0.9] mt-2 mb-6 tracking-tight">
+                HELLO AGAIN,<br>
+                LANZER!
+            </h1>
+            <p class="max-w-[420px] text-[18px] md:text-[22px] lg:text-[26px] font-medium opacity-70 leading-tight mx-auto md:mx-0">
+                Sign in to manage your projects and stay on track.
+            </p>
+        </div>
+
+        <div class="login-card bg-white w-full max-w-[580px] h-auto rounded-[10px] p-8 md:p-10 lg:p-14 relative flex flex-col my-8">
+            
+            <button onclick="window.location.href='ChooseRole.html'" class="flex items-center text-[#888888] font-bold text-[14px] mb-10 hover:text-gray-600 transition-colors self-start">
+                <span class="mr-2">←</span> Back
+            </button>
+
+            <div class="mb-10">
+                <h2 class="text-[32px] md:text-[38px] font-bold text-[#0d0d0d] leading-none mb-2">IDENTIFY_SELF</h2>
+                <p class="text-[12px] md:text-[13px] font-bold text-[#b0b0b0] tracking-[5px] uppercase opacity-80">
+                    Welcome back, Lanzer
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-[#0d0d0d] mb-3 uppercase tracking-wider">
+                        Username / Email *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="emailInput"
+                        placeholder="jacqueline@binus.ac.id"
+                        class="w-full h-[52px] bg-[#f4f4f6] border border-[#d1d5db] rounded-[8px] px-5 font-semibold text-[#4b5563] placeholder:text-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-extrabold text-[#0d0d0d] mb-3 uppercase tracking-wider">
+                        Password *
+                    </label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="passwordInput"
+                            placeholder="password123"
+                            class="w-full h-[52px] bg-[#f4f4f6] border border-[#d1d5db] rounded-[8px] px-5 font-semibold text-[#4b5563] placeholder:text-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                        >
+                        <button class="absolute right-5 top-1/2 -translate-y-1/2 text-[#6b7280] hover:text-blue-600">
+                           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                           </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-extrabold text-[#0d0d0d] mb-3 uppercase tracking-wider">
+                        Role *
+                    </label>
+                    <div class="flex gap-6 mt-2">
+                        <label class="flex items-center font-semibold text-[14px] text-[#4b5563] cursor-pointer">
+                            <input type="radio" name="login_role" value="freelancer" id="roleFreelancer" class="w-4 h-4 text-blue-600 mr-2 focus:ring-blue-500">
+                            Freelancer
+                        </label>
+                        <label class="flex items-center font-semibold text-[14px] text-[#4b5563] cursor-pointer">
+                            <input type="radio" name="login_role" value="client" id="roleClient" class="w-4 h-4 text-blue-600 mr-2 focus:ring-blue-500">
+                            Client
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="handleLogin()" id="loginBtn" class="login-btn w-full h-[60px] rounded-[10px] font-bold text-[22px] text-black mt-6 shadow-md flex items-center justify-center">
+                    <span>Login</span>
+                </button>
+            </div>
+
+            <div class="h-24 md:h-28"></div>
+
+            <div class="absolute bottom-4 right-6 w-24 h-24 md:w-28 md:h-28 lg:w-36 lg:h-36 text-[#0047FF] opacity-90 pointer-events-none">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="M22 38L29 42L36 38L33 32L38 26L31 28L24 24L26 31L22 38Z" fill="currentColor" />
+                    <path d="M64 38L71 42L78 38L75 32L80 26L73 28L66 24L68 31L64 38Z" fill="currentColor" />
+                    <path d="M30 62C35 70 42 74 50 74C58 74 65 70 70 62H30Z" fill="currentColor" />
+                    <path d="M30 62C35 70 42 74 50 74C58 74 65 70 70 62" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Fungsi Otomatis saat Halaman Dimuat (Membaca Parameter URL)
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role');
+
+            if (role === 'client') {
+                document.getElementById('roleClient').checked = true;
+            } else {
+                // Secara default pilih freelancer jika tidak ada parameter atau bernilai 'freelancer'
+                document.getElementById('roleFreelancer').checked = true;
+            }
+        }
+
+        // 2. Fungsi eksekusi tombol Login
+        async function handleLogin() {
+            const email = document.getElementById('emailInput').value;
+            const password = document.getElementById('passwordInput').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = loginBtn.querySelector('span');
+
+            if (!email || !password) {
+                alert("Harap isi email dan password!");
+                return;
+            }
+
+            // UI Feedback
+            loginBtn.disabled = true;
+            btnText.textContent = "Loading...";
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Simpan token dan data user ke localStorage
+                    localStorage.setItem('token', data.token);
+                    
+                    // Simpan data profile agar bisa dipakai di dashboard (nama, title)
+                    const userProfile = {
+                        name: data.user.username,
+                        title: data.user.role === 'Freelancer' ? 'Professional Freelancer' : 'Client',
+                        role: data.user.role
+                    };
+                    localStorage.setItem('userProfile', JSON.stringify(userProfile));
+
+                    alert("Login Sukses sebagai " + data.user.role + "!");
+
+                    // Arahkan berdasarkan role yang didapat dari Backend
+                    if (data.user.role === 'Client' || data.user.role === 'client') {
+                        window.location.href = 'User/Explore/Explore.html'; 
+                    } else {
+                        window.location.href = 'Freelancer/Dashboard/Dashboard.html'; 
+                    }
+                } else {
+                    alert("Gagal Login: " + (data.message || data.error));
+                }
+            } catch (error) {
+                console.error("Error logging in:", error);
+                alert("Terjadi kesalahan koneksi ke server.");
+            } finally {
+                loginBtn.disabled = false;
+                btnText.textContent = "Login";
+            }
+        }
+
+    </script>
+</body>
+</html>

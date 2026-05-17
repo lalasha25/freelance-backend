@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanZ Profile - Linata Satoro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #00004d;
+            --card-bg: #000080; 
+            --neon-green: #ccff00; 
+            --text-white: #ffffff;
+            --text-gray: #d1d1d1;
+            --accent-orange: #ff4500;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Penyesuaian Header & Navbar --- */
+        header { 
+            width: 100%; 
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%; /* Mengikuti padding Profile.html */
+        }
+
+        .logo {
+            color: var(--neon-green);
+            font-size: 26px;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none; /* Menghilangkan dot pada list */
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .user-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .avatar-small {
+            width: 35px;
+            height: 35px;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 850px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-left: 20px;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 50%;
+            border: 5px solid var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #444;
+            font-size: 70px;
+        }
+
+        .stats-and-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            flex: 1;
+            padding-left: 40px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item .stat-value {
+            display: block;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .stat-item .stat-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            opacity: 0.8;
+        }
+
+        .divider {
+            width: 1.5px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .highlight-green { color: var(--neon-green); }
+
+        .edit-btn {
+            background-color: var(--neon-green);
+            border: none;
+            padding: 12px 45px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            align-self: flex-start;
+        }
+
+        .edit-btn:hover { transform: scale(1.05); }
+
+        /* Profile Info */
+        .profile-info {
+            padding: 0 20px;
+        }
+
+        .profile-info h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            color: var(--text-gray);
+            font-size: 16px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .contact-row span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bio {
+            line-height: 1.6;
+            color: var(--text-gray);
+            font-size: 15px;
+            max-width: 90%;
+            margin-bottom: 40px;
+        }
+
+        /* Sign Out */
+        .signout-btn {
+            width: 100%;
+            background-color: #000066;
+            color: var(--accent-orange);
+            border: none;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.3s;
+        }
+
+        .signout-btn:hover {
+            background-color: #000050;
+        }
+
+        /* Gaya untuk input field saat mode edit */
+.edit-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--neon-green);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: inherit;
+    font-family: inherit;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+textarea.edit-input {
+    height: 100px;
+    resize: vertical;
+}
+
+/* State tombol saat sedang menyimpan */
+.edit-btn.save-mode {
+    background-color: white;
+    color: var(--card-bg);
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">FreeLanZ</div>
+            <div class="nav-links">
+                <a href="Explore/Explore.html">EXPLORE</a>
+                <a href="Chat/Chat.html">CHAT</a>
+                <a href="Project/Project.html">PROJECT</a>
+            </div>
+        
+            </div>
+                <div class="user-top">
+                <span>LINATA SATORO</span>
+                <div class="avatar-small"><i class="fas fa-user" style="font-size: 14px;"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="profile-card">
+            <button class="back-btn" onclick="window.location.href='Explore/Explore.html'"><i class="fas fa-chevron-left"></i></button>
+            
+            <div class="profile-header">
+                <div class="profile-pic">
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="stats-and-btn">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-value">2023</span>
+                            <span class="stat-label">Member Since</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value">40</span>
+                            <span class="stat-label">Total Follow</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-value highlight-green">16</span>
+                            <span class="stat-label">Total Hire</span>
+                        </div>
+                    </div>
+                    <button class="edit-btn" id="editBtn">Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <h1 id="userName">Linata Satoro</h1> 
+                <p class="job-title" id="userJob">Product Manager at Google</p>
+    
+                <div class="contact-row">
+                    <span><i class="fas fa-phone"></i> <span id="userPhone">+62 812-3333-4444</span></span>
+                    <span><i class="fas fa-envelope"></i> <span id="userEmail">linata.satoro@gmail.com</span></span>
+                </div>
+
+                <p class="bio" id="userBio">
+                    Managing large-scale digital products by day, building passion projects by night. Looking for elite UI/UX designers and creative minds to help prototype next-gen mobile experiences and clean, interactive interfaces.
+                </p>
+            </div>
+
+            <button class="signout-btn" onclick="window.location.href='../ChooseRole.html'">
+                <i class="fas fa-arrow-right-from-bracket"></i> Sign Out Account
+            </button>
+        </div>
+    </main>
+
+<script>
+    const editBtn = document.getElementById('editBtn');
+    let isEditing = false;
+
+    // Objek untuk memetakan ID elemen dengan tipe inputnya
+    const profileFields = {
+        userName: 'text',
+        userJob: 'text',
+        userPhone: 'text',
+        userEmail: 'email',
+        userBio: 'textarea'
+    };
+
+    editBtn.addEventListener('click', () => {
+        if (!isEditing) {
+            // MASUK KE MODE EDIT
+            for (const id in profileFields) {
+                const element = document.getElementById(id);
+                const currentText = element.innerText;
+                
+                if (profileFields[id] === 'textarea') {
+                    element.innerHTML = `<textarea id="input-${id}" class="edit-input">${currentText}</textarea>`;
+                } else {
+                    element.innerHTML = `<input type="${profileFields[id]}" id="input-${id}" class="edit-input" value="${currentText}">`;
+                }
+            }
+            editBtn.innerText = "Save Changes";
+            editBtn.classList.add('save-mode');
+            isEditing = true;
+        } else {
+            // SIMPAN PERUBAHAN
+            for (const id in profileFields) {
+                const inputElement = document.getElementById(`input-${id}`);
+                const newText = inputElement.value;
+                document.getElementById(id).innerText = newText;
+                
+                // Update juga nama di navbar kanan atas jika yang diubah adalah Nama
+                if (id === 'userName') {
+                    document.querySelector('.user-top span').innerText = newText.toUpperCase();
+                }
+            }
+            editBtn.innerText = "Edit Profile";
+            editBtn.classList.remove('save-mode');
+            isEditing = false;
+            
+            // Opsional: Beri notifikasi
+            console.log("Profil diperbarui!");
+        }
+    });
+</script>
+
+</body>
+</html>
